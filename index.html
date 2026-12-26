@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikash Kumar — Explore Bengaluru</title>
+  <meta name="description" content="Portfolio of Vikash Kumar, Cyber Security Consultant at Deloitte USI. Explore his journey through Bengaluru." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ───────────────────────────────────────────── */
+    :root {
+      --orange:    #E8622A;
+      --orange-lt: #F4906A;
+      --green:     #2D5016;
+      --green-lt:  #4A7A26;
+      --gold:      #C4922A;
+      --gold-lt:   #E0B44A;
+      --cream:     #F5EDD6;
+      --cream-dk:  #EAD9B8;
+      --sand:      #D4C4A0;
+      --night:     #1A1209;
+      --night-lt:  #2E1E0E;
+      --text:      #2A1A08;
+      --muted:     #7A6248;
+      --road:      #8B7355;
+      --road-line: #C4922A;
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body:    'Inter', system-ui, sans-serif;
+    }
+
+    /* ── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: var(--ff-body);
+      overflow-x: hidden;
+    }
+
+    /* ── QUICK RESUME BUTTON (floating) ─────────────────────── */
+    #quick-resume-btn {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 1000;
+      background: var(--night);
+      color: var(--gold-lt);
+      border: 1.5px solid var(--gold);
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      font-family: var(--ff-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+      transition: background 0.2s, color 0.2s;
+    }
+    #quick-resume-btn:hover { background: var(--gold); color: var(--night); }
+    #quick-resume-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ── QUICK RESUME DRAWER ────────────────────────────────── */
+    #resume-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    #resume-drawer.open {
+      pointer-events: all;
+      opacity: 1;
+    }
+    #resume-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,18,9,0.75);
+      cursor: pointer;
+    }
+    #resume-panel {
+      position: relative;
+      z-index: 1;
+      background: var(--night);
+      color: var(--cream);
+      width: min(780px, 100%);
+      max-height: 90vh;
+      border-radius: 1.2rem 1.2rem 0 0;
+      padding: 2rem 2.5rem 2.5rem;
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    #resume-drawer.open #resume-panel { transform: translateY(0); }
+
+    .drawer-handle {
+      width: 3rem;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 0 auto 1.8rem;
+    }
+    .drawer-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      background: transparent;
+      border: none;
+      color: var(--sand);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .drawer-close:hover { color: var(--gold-lt); }
+
+    .resume-name {
+      font-family: var(--ff-display);
+      font-size: 1.8rem;
+      color: var(--gold-lt);
+      margin-bottom: 0.2rem;
+    }
+    .resume-tagline {
+      font-size: 0.85rem;
+      color: var(--sand);
+      margin-bottom: 1.5rem;
+    }
+    .resume-section-title {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--orange-lt);
+      text-transform: uppercase;
+      margin: 1.4rem 0 0.7rem;
+      border-bottom: 1px solid var(--night-lt);
+      padding-bottom: 0.4rem;
+    }
+    .resume-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .resume-role { font-weight: 600; font-size: 0.9rem; color: var(--cream); }
+    .resume-org  { font-size: 0.8rem; color: var(--gold-lt); }
+    .resume-date { font-size: 0.75rem; color: var(--sand); white-space: nowrap; }
+    .resume-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0.3rem 0 0;
+    }
+    .resume-bullets li {
+      font-size: 0.78rem;
+      color: var(--sand);
+      padding: 0.2rem 0 0.2rem 1rem;
+      position: relative;
+      line-height: 1.5;
+    }
+    .resume-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--orange-lt);
+    }
+    .skill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .skill-tag {
+      background: var(--night-lt);
+      border: 1px solid var(--road);
+      color: var(--sand);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 1rem;
+    }
+    .resume-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .contact-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      color: var(--gold-lt);
+      text-decoration: none;
+    }
+    .contact-chip:hover { color: var(--gold); }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: var(--night);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    /* City skyline silhouette */
+    .skyline-bg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0.18;
+    }
+
+    /* Animated road lines */
+    .road-lines {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      overflow: hidden;
+    }
+    .road-line {
+      position: absolute;
+      bottom: 24px;
+      height: 3px;
+      width: 60px;
+      background: var(--gold);
+      animation: roadLines 2s linear infinite;
+      opacity: 0.6;
+    }
+    .road-line:nth-child(2) { animation-delay: -0.67s; }
+    .road-line:nth-child(3) { animation-delay: -1.33s; }
+    @keyframes roadLines {
+      from { left: -80px; }
+      to   { left: calc(100% + 80px); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+    .hero-name {
+      font-family: var(--ff-display);
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.08;
+      margin-bottom: 1rem;
+    }
+    .hero-name span { color: var(--orange); }
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--sand);
+      max-width: 480px;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 2rem;
+      font-family: var(--ff-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover { background: var(--orange-lt); transform: translateY(-1px); }
+    .hero-cta svg { width: 16px; height: 16px; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+    }
+    .scroll-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: scrollBounce 1.5s ease-in-out infinite;
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50%       { transform: translateY(6px); opacity: 0.4; }
+    }
+
+    /* ── JOURNEY WRAPPER ────────────────────────────────────── */
+    #journey {
+      position: relative;
+      padding: 0;
+    }
+
+    /* The central road spine */
+    .road-spine {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 48px;
+      background: var(--road);
+      z-index: 0;
+    }
+    .road-spine::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--road-line) 0px,
+        var(--road-line) 24px,
+        transparent 24px,
+        transparent 48px
+      );
+    }
+
+    /* ── STOP ────────────────────────────────────────────────── */
+    .stop {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      align-items: center;
+      min-height: 480px;
+      padding: 4rem 2rem;
+    }
+
+    /* Rickshaw pin on road */
+    .stop-pin {
+      grid-column: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .pin-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--night);
+      border: 3px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 0 0 6px var(--cream);
+      z-index: 2;
+      transition: transform 0.3s;
+    }
+    .stop.active .pin-circle {
+      border-color: var(--gold);
+      transform: scale(1.15);
+      box-shadow: 0 0 0 8px var(--cream), 0 0 20px rgba(196,146,42,0.4);
+    }
+    .pin-label {
+      margin-top: 0.5rem;
+      background: var(--night);
+      color: var(--gold-lt);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 1rem;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* Content card */
+    .stop-card {
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      border-radius: 1rem;
+      padding: 2rem;
+      max-width: 420px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      box-shadow: 0 4px 24px rgba(26,18,9,0.08);
+    }
+    .stop.visible .stop-card { opacity: 1; transform: translateY(0); }
+
+    .stop-card.left  { margin-left: auto; margin-right: 1.5rem; }
+    .stop-card.right { margin-left: 1.5rem; }
+
+    .card-area {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .card-title {
+      font-family: var(--ff-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--night);
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+    .card-body {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    /* Stat row inside card */
+    .stat-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: var(--ff-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Tag chips in cards */
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+    .tag {
+      background: var(--night);
+      color: var(--sand);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 1rem;
+      font-weight: 500;
+    }
+    .tag.green  { background: var(--green);  color: #e8f4d4; }
+    .tag.gold   { background: #3D2D05; color: var(--gold-lt); }
+    .tag.orange { background: #3D1505; color: var(--orange-lt); }
+
+    /* Cert card special grid */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+    .cert-item {
+      background: var(--cream-dk);
+      border: 1px solid var(--sand);
+      border-radius: 0.6rem;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--night);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .cert-item .cert-icon { font-size: 1rem; }
+
+    /* LinkedIn card */
+    .linkedin-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--night);
+      border-radius: 0.8rem;
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+      text-decoration: none;
+    }
+    .linkedin-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-display);
+      font-size: 1.3rem;
+      color: #fff;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .linkedin-info { flex: 1; }
+    .linkedin-name { font-size: 0.9rem; font-weight: 600; color: var(--cream); }
+    .linkedin-meta { font-size: 0.75rem; color: var(--sand); margin-top: 0.1rem; }
+    .linkedin-badge {
+      background: #0077B5;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.3rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Timeline in experience card */
+    .timeline { margin-top: 0.6rem; }
+    .tl-item {
+      display: flex;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--sand);
+    }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+      margin-top: 0.3rem;
+    }
+    .tl-dot.green { background: var(--green-lt); }
+    .tl-info {}
+    .tl-role { font-size: 0.85rem; font-weight: 600; color: var(--night); }
+    .tl-company { font-size: 0.78rem; color: var(--orange); font-weight: 500; }
+    .tl-period { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+
+    /* ── RICKSHAW TRAVELLER ─────────────────────────────────── */
+    .rickshaw-traveller {
+      position: sticky;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+    }
+    .rickshaw-emoji {
+      font-size: 2rem;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+      animation: rickshawRock 1.2s ease-in-out infinite;
+    }
+    @keyframes rickshawRock {
+      0%, 100% { transform: rotate(-3deg); }
+      50%       { transform: rotate(3deg); }
+    }
+
+    /* ── FOOTER / DESTINATION ───────────────────────────────── */
+    #destination {
+      background: var(--night);
+      color: var(--cream);
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      position: relative;
+    }
+    .dest-title {
+      font-family: var(--ff-display);
+      font-size: 2.2rem;
+      color: var(--gold-lt);
+      margin-bottom: 0.5rem;
+    }
+    .dest-sub {
+      color: var(--sand);
+      font-size: 0.9rem;
+      margin-bottom: 2.5rem;
+    }
+    .contact-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s;
+    }
+    .contact-btn:hover { transform: translateY(-2px); }
+    .contact-btn.email { background: var(--orange); color: #fff; }
+    .contact-btn.linkedin { background: #0077B5; color: #fff; }
+    .contact-btn.phone { background: var(--green); color: #e8f4d4; }
+
+    .footer-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--night-lt);
+      padding-top: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .stop {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        padding: 2rem 1rem;
+        min-height: unset;
+      }
+      .road-spine { left: 1.5rem; width: 24px; }
+      .stop-pin { grid-column: 1; grid-row: 1; flex-direction: row; justify-content: flex-start; padding-left: 0; }
+      .stop-card {
+        grid-column: 1;
+        grid-row: 2;
+        margin: 0.5rem 0 0 2.8rem !important;
+        max-width: 100%;
+      }
+      .pin-circle { width: 38px; height: 38px; font-size: 1rem; }
+      .pin-label { display: none; }
+      #resume-panel { padding: 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stop-card, .rickshaw-emoji, .scroll-dot, .road-line { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── QUICK RESUME BUTTON ─────────────────────────────────── -->
+<button id="quick-resume-btn" aria-label="View quick resume">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+  No time? View résumé →
+</button>
+
+<!-- ── QUICK RESUME DRAWER ─────────────────────────────────── -->
+<div id="resume-drawer" role="dialog" aria-modal="true" aria-label="Quick Resume">
+  <div id="resume-backdrop"></div>
+  <div id="resume-panel">
+    <div class="drawer-handle"></div>
+    <button class="drawer-close" id="close-drawer" aria-label="Close">✕</button>
+
+    <div class="resume-name">Vikash Kumar</div>
+    <div class="resume-tagline">Cyber Security Consultant · AI/LLM Security · Threat Modelling · Bengaluru</div>
+
+    <div class="resume-contacts">
+      <a href="mailto:mailbkumar30@gmail.com" class="contact-chip">📧 mailbkumar30@gmail.com</a>
+      <a href="tel:+917879859658" class="contact-chip">📞 +91 7879859658</a>
+      <a href="https://linkedin.com/in/YOUR-HANDLE" target="_blank" class="contact-chip">🔗 LinkedIn</a>
+      <span class="contact-chip">📍 Bengaluru, Karnataka</span>
+    </div>
+
+    <div class="resume-section-title">Experience</div>
+
+    <div class="resume-row">
+      <div>
+        <div class="resume-role">Cyber Security Consultant</div>
+        <div class="resume-org">Deloitte USI</div>
+        <ul class="resume-bullets">
+          <li>Security Architecture Evaluations (SAE) & threat modelling for Eli Lilly</li>
+          <li>Checkmarx One + GitHub workflow integration</li>
+          <li>Wiz cloud security & vulnerability management</li>
+          <li>Building AI-driven security pre-assessment capability</li>
+        </ul>
+      </div>
+      <div class="resume-date">Aug 2026 – Present</div>
+    </div>
+
+    <div class="resume-row">
+      <div>
+        <div class="resume-role">Application Security Engineer</div>
+        <div class="resume-org">Cognizant</div>
+        <ul class="resume-bullets">
+          <li>Owned security sign-off for 107 enterprise web applications in Azure DevOps CI/CD</li>
+          <li>SAST, DAST, SCA (Checkmarx, Acunetix, BlackDuck); 70–90% vulnerability reduction</li>
+          <li>AI red teaming — prompt injection, jailbreak, system prompt extraction</li>
+          <li>OWASP LLM Top 10 assessments on GCP-hosted LLM apps</li>
+        </ul>
+      </div>
+      <div class="resume-date">Jul 2022 – Jun 2026</div>
+    </div>
+
+    <div class="resume-section-title">Skills</div>
+    <div class="skill-grid">
+      <span class="skill-tag">STRIDE Threat Modelling</span>
+      <span class="skill-tag">OWASP Top 10 / LLM Top 10</span>
+      <span class="skill-tag">SAST · DAST · SCA</span>
+      <span class="skill-tag">AI Red Teaming</span>
+      <span class="skill-tag">Prompt Injection Testing</span>
+      <span class="skill-tag">RAG Security</span>
+      <span class="skill-tag">Azure DevOps CI/CD</span>
+      <span class="skill-tag">Checkmarx · Burp Suite</span>
+      <span class="skill-tag">Wiz · Trivy</span>
+      <span class="skill-tag">Python · Bash · PowerShell</span>
+      <span class="skill-tag">Docker · Cloud (Azure/AWS/GCP)</span>
+      <span class="skill-tag">NIST · CIS Benchmarks</span>
+    </div>
+
+    <div class="resume-section-title">Certifications</div>
+    <div class="skill-grid">
+      <span class="skill-tag">📜 [Add your certifications here]</span>
+    </div>
+
+    <div class="resume-section-title">Education</div>
+    <div class="resume-row">
+      <div>
+        <div class="resume-role">B.Tech — Electronics & Communication Engineering</div>
+        <div class="resume-org">Vellore Institute of Technology · Minor in CSE</div>
+      </div>
+      <div class="resume-date">2018 – 2022<br><span style="color:var(--gold-lt);font-weight:600;">CGPA 8.2</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── HERO ───────────────────────────────────────────────── -->
+<section id="hero">
+  <!-- Bangalore skyline SVG silhouette -->
+  <svg class="skyline-bg" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="var(--gold)" xmlns="http://www.w3.org/2000/svg">
+    <!-- Simplified Bangalore skyline shapes -->
+    <rect x="0" y="160" width="1440" height="60"/>
+    <!-- Vidhana Soudha dome -->
+    <rect x="80" y="90" width="30" height="70"/>
+    <rect x="70" y="100" width="50" height="60"/>
+    <ellipse cx="95" cy="90" rx="22" ry="14"/>
+    <!-- UB City tower -->
+    <rect x="200" y="60" width="20" height="100"/>
+    <rect x="195" y="55" width="30" height="10"/>
+    <!-- Prestige tower -->
+    <rect x="260" y="80" width="18" height="80"/>
+    <rect x="255" y="75" width="28" height="8"/>
+    <!-- General buildings -->
+    <rect x="320" y="100" width="40" height="60"/>
+    <rect x="380" y="85" width="25" height="75"/>
+    <rect x="420" y="110" width="35" height="50"/>
+    <rect x="470" y="70" width="22" height="90"/>
+    <rect x="510" y="95" width="30" height="65"/>
+    <rect x="560" y="80" width="20" height="80"/>
+    <!-- Infosys-style campus -->
+    <rect x="620" y="110" width="80" height="50"/>
+    <rect x="630" y="100" width="60" height="12"/>
+    <rect x="720" y="90" width="25" height="70"/>
+    <rect x="760" y="100" width="40" height="60"/>
+    <rect x="820" y="75" width="20" height="85"/>
+    <rect x="860" y="90" width="35" height="70"/>
+    <rect x="910" y="105" width="28" height="55"/>
+    <!-- Manyata Tech Park style -->
+    <rect x="960" y="70" width="25" height="90"/>
+    <rect x="1000" y="85" width="40" height="75"/>
+    <rect x="1055" y="95" width="30" height="65"/>
+    <rect x="1100" y="80" width="20" height="80"/>
+    <rect x="1140" y="100" width="45" height="60"/>
+    <rect x="1200" y="75" width="22" height="85"/>
+    <rect x="1240" y="90" width="35" height="70"/>
+    <rect x="1300" y="60" width="18" height="100"/>
+    <rect x="1340" y="100" width="40" height="60"/>
+    <rect x="1400" y="85" width="40" height="75"/>
+  </svg>
+
+  <div class="road-lines">
+    <div class="road-line"></div>
+    <div class="road-line"></div>
+    <div class="road-line"></div>
+  </div>
+
+  <div class="hero-eyebrow">🛺 &nbsp; Bengaluru · A journey through the city</div>
+  <h1 class="hero-name">Vikash<br><span>Kumar</span></h1>
+  <p class="hero-subtitle">Cyber Security Consultant at Deloitte USI.<br>Scroll through Bengaluru to discover my story.</p>
+  <a href="#journey" class="hero-cta">
+    Begin the journey
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </a>
+
+  <div class="scroll-hint">
+    SCROLL
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ── JOURNEY ────────────────────────────────────────────── -->
+<div id="journey">
+  <div class="road-spine"></div>
+
+  <!-- STOP 1 · Whitefield — Who am I -->
+  <div class="stop" id="stop-1">
+    <div class="stop-card left" id="card-1">
+      <div class="card-area">📍 Whitefield — The Starting Point</div>
+      <h2 class="card-title">Who am I?</h2>
+      <p class="card-body">
+        Hey there! I'm <strong>Vikash Kumar</strong>, a Cyber Security Consultant based in Bengaluru with <strong>4.3 years</strong> of experience securing enterprise systems, AI products, and cloud environments.
+      </p>
+      <p class="card-body">
+        Just like Whitefield — Bengaluru's tech corridor — I sit at the intersection of <em>security</em> and <em>innovation</em>.
+      </p>
+      <div class="stat-row">
+        <div class="stat-item"><div class="stat-number">4.3</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat-item"><div class="stat-number">107</div><div class="stat-label">Apps Secured</div></div>
+        <div class="stat-item"><div class="stat-number">90%</div><div class="stat-label">Vuln Reduction</div></div>
+      </div>
+    </div>
+    <div class="stop-pin">
+      <div class="pin-circle">🛺</div>
+      <div class="pin-label">Whitefield</div>
+    </div>
+    <div></div>
+  </div>
+
+  <!-- STOP 2 · Kundalahalli — Contact & Identity -->
+  <div class="stop" id="stop-2">
+    <div></div>
+    <div class="stop-pin">
+      <div class="pin-circle">📡</div>
+      <div class="pin-label">Kundalahalli</div>
+    </div>
+    <div class="stop-card right" id="card-2">
+      <div class="card-area">📍 Kundalahalli — Reach Me</div>
+      <h2 class="card-title">Let's connect</h2>
+      <p class="card-body">Every great journey needs a guide. Find me here:</p>
+      <div class="tag-cloud">
+        <span class="tag">📧 mailbkumar30@gmail.com</span>
+        <span class="tag">📞 +91 7879859658</span>
+        <span class="tag">📍 Bengaluru, KA</span>
+      </div>
+      <a href="https://linkedin.com/in/YOUR-HANDLE" target="_blank" class="linkedin-card">
+        <div class="linkedin-avatar">V</div>
+        <div class="linkedin-info">
+          <div class="linkedin-name">Vikash Kumar</div>
+          <div class="linkedin-meta">🔗 [Your LinkedIn followers] followers · [Your connections] connections</div>
+        </div>
+        <div class="linkedin-badge">in</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- STOP 3 · Marathahalli — Current Role -->
+  <div class="stop" id="stop-3">
+    <div class="stop-card left" id="card-3">
+      <div class="card-area">📍 Marathahalli — Present Day</div>
+      <h2 class="card-title">Currently at Deloitte USI</h2>
+      <p class="card-body">
+        Deloitte's tech hub mirrors Marathahalli's energy. As a <strong>Cyber Security Consultant</strong>, I work with global enterprise clients on the full security stack.
+      </p>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-info">
+            <div class="tl-role">Security Architecture Evaluations (SAE)</div>
+            <div class="tl-period">Eli Lilly pharmaceutical client · identifying architectural risks</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-info">
+            <div class="tl-role">DevSecOps Integration</div>
+            <div class="tl-period">Checkmarx One + GitHub workflows</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-info">
+            <div class="tl-role">Cloud Security</div>
+            <div class="tl-period">Wiz — cloud-native risk management</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-info">
+            <div class="tl-role">AI-Driven Pre-Assessment</div>
+            <div class="tl-period">Building intelligence into Security Architecture reviews</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stop-pin">
+      <div class="pin-circle">🏢</div>
+      <div class="pin-label">Marathahalli</div>
+    </div>
+    <div></div>
+  </div>
+
+  <!-- STOP 4 · HSR Layout — Previous Experience -->
+  <div class="stop" id="stop-4">
+    <div></div>
+    <div class="stop-pin">
+      <div class="pin-circle">🔐</div>
+      <div class="pin-label">HSR Layout</div>
+    </div>
+    <div class="stop-card right" id="card-4">
+      <div class="card-area">📍 HSR Layout — The Foundation</div>
+      <h2 class="card-title">AppSec Engineer at Cognizant</h2>
+      <p class="card-body">
+        Four years of deep hands-on application security — where I built every muscle I carry today. July 2022 – June 2026.
+      </p>
+      <div class="tag-cloud">
+        <span class="tag green">SAST · DAST · SCA</span>
+        <span class="tag green">OWASP Top 10</span>
+        <span class="tag green">Azure DevOps CI/CD</span>
+        <span class="tag orange">AI Red Teaming</span>
+        <span class="tag orange">Prompt Injection</span>
+        <span class="tag orange">OWASP LLM Top 10</span>
+        <span class="tag gold">Checkmarx · Burp Suite · BlackDuck</span>
+        <span class="tag gold">Postman · Trivy · Wiz</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STOP 5 · Sarjapur — AI/LLM Specialisation -->
+  <div class="stop" id="stop-5">
+    <div class="stop-card left" id="card-5">
+      <div class="card-area">📍 Sarjapur — Cutting Edge</div>
+      <h2 class="card-title">AI & LLM Security</h2>
+      <p class="card-body">
+        Sarjapur is where Bengaluru's future is being built. That's exactly where my specialisation lives — securing the AI systems that power tomorrow.
+      </p>
+      <div class="tag-cloud">
+        <span class="tag orange">Prompt Injection (Direct & Indirect)</span>
+        <span class="tag orange">Adversarial AI Testing</span>
+        <span class="tag orange">Jailbreak Simulation</span>
+        <span class="tag orange">System Prompt Extraction</span>
+        <span class="tag gold">RAG Security</span>
+        <span class="tag gold">Agent & Tool Abuse</span>
+        <span class="tag gold">Guardrails Design</span>
+        <span class="tag green">LLM Threat Modelling</span>
+        <span class="tag green">OWASP LLM Top 10</span>
+      </div>
+    </div>
+    <div class="stop-pin">
+      <div class="pin-circle">🤖</div>
+      <div class="pin-label">Sarjapur</div>
+    </div>
+    <div></div>
+  </div>
+
+  <!-- STOP 6 · Bellandur — ThreatLens AI Project -->
+  <div class="stop" id="stop-6">
+    <div></div>
+    <div class="stop-pin">
+      <div class="pin-circle">🔭</div>
+      <div class="pin-label">Bellandur</div>
+    </div>
+    <div class="stop-card right" id="card-6">
+      <div class="card-area">📍 Bellandur — Innovation Lab</div>
+      <h2 class="card-title">ThreatLens AI</h2>
+      <p class="card-body">
+        My hackathon project — a security threat modelling assistant that converts architecture diagrams and business scenarios into <strong>prioritized threat reports</strong>.
+      </p>
+      <div class="tag-cloud">
+        <span class="tag green">STRIDE</span>
+        <span class="tag green">MAESTRO</span>
+        <span class="tag green">PASTA</span>
+        <span class="tag green">LINDDUN</span>
+        <span class="tag gold">Framework Auto-Selection</span>
+        <span class="tag orange">ServiceNow Integration</span>
+        <span class="tag orange">Incident Tracking</span>
+      </div>
+      <p class="card-body" style="margin-top:0.8rem; font-size:0.8rem;">
+        Converts accepted threats into tracked ServiceNow incidents — bringing the full security lifecycle into one intelligent workflow.
+      </p>
+    </div>
+  </div>
+
+  <!-- STOP 7 · Silk Board — Certifications -->
+  <div class="stop" id="stop-7">
+    <div class="stop-card left" id="card-7">
+      <div class="card-area">📍 Silk Board — Credentials</div>
+      <h2 class="card-title">Certifications</h2>
+      <p class="card-body">
+        Just like Silk Board is the crossroads of Bengaluru, certifications mark the crossroads of expertise.
+      </p>
+      <div class="cert-grid">
+        <div class="cert-item"><span class="cert-icon">📜</span>[Cert 1]</div>
+        <div class="cert-item"><span class="cert-icon">📜</span>[Cert 2]</div>
+        <div class="cert-item"><span class="cert-icon">📜</span>[Cert 3]</div>
+        <div class="cert-item"><span class="cert-icon">📜</span>[Cert 4]</div>
+      </div>
+      <p style="font-size:0.72rem;color:var(--muted);margin-top:0.6rem;">← Update with your actual certifications</p>
+    </div>
+    <div class="stop-pin">
+      <div class="pin-circle">🏆</div>
+      <div class="pin-label">Silk Board</div>
+    </div>
+    <div></div>
+  </div>
+
+  <!-- STOP 8 · Koramangala — Education -->
+  <div class="stop" id="stop-8">
+    <div></div>
+    <div class="stop-pin">
+      <div class="pin-circle">🎓</div>
+      <div class="pin-label">Koramangala</div>
+    </div>
+    <div class="stop-card right" id="card-8">
+      <div class="card-area">📍 Koramangala — The Beginning</div>
+      <h2 class="card-title">Education</h2>
+      <p class="card-body">
+        Koramangala — where startups are born and ideas take shape. My foundation came from VIT:
+      </p>
+      <div class="tl-item" style="border:none; padding:0.5rem 0;">
+        <div class="tl-dot"></div>
+        <div class="tl-info">
+          <div class="tl-role">B.Tech · Electronics & Communication Engineering</div>
+          <div class="tl-company">Vellore Institute of Technology</div>
+          <div class="tl-period">2018 – 2022 &nbsp;·&nbsp; <strong style="color:var(--gold)">CGPA 8.2</strong> &nbsp;·&nbsp; Minor in CSE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /journey -->
+
+<!-- ── DESTINATION ───────────────────────────────────────── -->
+<section id="destination">
+  <div class="dest-title">🏁 &nbsp; Journey Complete</div>
+  <p class="dest-sub">You've explored Bengaluru — and gotten to know me. Let's build something secure together.</p>
+  <div class="contact-row">
+    <a href="mailto:mailbkumar30@gmail.com" class="contact-btn email">
+      📧 mailbkumar30@gmail.com
+    </a>
+    <a href="https://linkedin.com/in/YOUR-HANDLE" target="_blank" class="contact-btn linkedin">
+      🔗 LinkedIn Profile
+    </a>
+    <a href="tel:+917879859658" class="contact-btn phone">
+      📞 +91 7879859658
+    </a>
+  </div>
+  <p class="footer-note">Vikash Kumar · Cyber Security Consultant · Deloitte USI · Bengaluru, India</p>
+</section>
+
+<script>
+  // ── Quick Resume Drawer ──────────────────────────────────
+  const drawer   = document.getElementById('resume-drawer');
+  const openBtn  = document.getElementById('quick-resume-btn');
+  const closeBtn = document.getElementById('close-drawer');
+  const backdrop = document.getElementById('resume-backdrop');
+
+  function openDrawer()  { drawer.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeDrawer() { drawer.classList.remove('open'); document.body.style.overflow = ''; }
+
+  openBtn.addEventListener('click', openDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+  // ── Scroll Reveal for stops ──────────────────────────────
+  const stops = document.querySelectorAll('.stop');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        entry.target.classList.add('active');
+      } else {
+        entry.target.classList.remove('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  stops.forEach(stop => observer.observe(stop));
+
+  // ── Smooth scroll for hero CTA ───────────────────────────
+  document.querySelector('.hero-cta').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('journey').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
